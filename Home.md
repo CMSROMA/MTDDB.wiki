@@ -15,14 +15,7 @@ The list of parts in the DB is shown clicking on "Parts" in the left menu:
 Details on a part can be obtained clicking on the eye-shaped icon
 
 [[https://github.com/CMSROMA/MTDDB/blob/main/images/DCAPartBrowser.png|alt=DCAPartBrowser]]
-The system is not so fats, so, please, be patient.
-
-
-Lorem ipsum dolor sit amet, consectetur adipiscing elit. Fusce id consectetur nunc. Nullam tristique sollicitudin metus ac sollicitudin. Quisque posuere orci a iaculis rhoncus. Nulla posuere eros eu sagittis dapibus. Proin a condimentum quam. Nulla nulla erat, mollis rutrum gravida eu, tincidunt ac elit. Aliquam tellus nulla, faucibus in felis non, vehicula commodo purus. Aenean sit amet mi sit amet mi condimentum tempus vitae quis massa. Integer convallis nisi tincidunt, bibendum augue nec, tempor tellus. Phasellus volutpat in nisl sed maximus.
-
-Mauris volutpat lectus dapibus nunc cursus, in dignissim lorem finibus. Curabitur aliquet bibendum mauris in elementum. Mauris luctus nec libero eget hendrerit. Donec quis malesuada urna. In non eleifend eros, at sagittis velit. Pellentesque habitant morbi tristique senectus et netus et malesuada fames ac turpis egestas. Phasellus leo magna, tristique auctor dui at, rutrum pellentesque justo. Nam orci felis, lobortis quis interdum eget, luctus vel orci.
-
-Ut bibendum viverra ipsum et tempor. Duis tempor eget diam sed consectetur. Nam sit amet nibh vulputate, commodo sem sit amet, ultricies urna. Praesent vel elit neque. Duis vitae elit nec enim egestas venenatis quis at libero. Maecenas tristique gravida urna. Suspendisse consequat urna sed velit faucibus lacinia sed vel purus. Etiam in tristique neque. Nulla semper maximus enim a cursus. Ut pharetra, lorem at semper ullamcorper, purus ligula euismod dolor, et pellentesque nunc magna vitae enim. Praesent eu est sollicitudin, elementum enim quis, suscipit neque. Nulla facilisi. Praesent vulputate justo ut augue dapibus semper. Duis laoreet blandit dignissim. Donec quam tellus, pretium id libero quis, sodales sagittis risus. Sed vitae fringilla sem.
-
+The system is not so fast, so, please, be patient. The plan is to use this interface to manage shipping and reception of goods, as well as to provide construction data and monitor the construction progress.
 
 ## Providing data
+At the momento only _part registration_ has been developed.
