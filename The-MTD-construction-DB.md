@@ -24,4 +24,8 @@ Upon arrival, operators open the box and attach a barcode to each matrix. The ba
 There are three use cases.
 
 1. **The operator is going to register a single matrix.**
-   In this case the operator must provide the matrix barcode, the batch to which it belongs, its type (as a number between 1 and 3) and the producer (currently a number between 1 and 12)
+   In this case the operator must provide the matrix barcode, the batch to which it belongs, its type (as a number between 1 and 3) and the producer (currently a number between 1 and 12). For example 
+```
+python3 registerMatrixBatch.py --barcode 23 --batch TestBatch --producer 2 --type 3
+Registering matrix PRE0000000023 of type 3 made by producer 2
+```
