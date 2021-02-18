@@ -17,6 +17,11 @@ Details on a part can be obtained clicking on the eye-shaped icon
 The system is not so fast, so, please, be patient. The plan is to use this interface to manage shipping and reception of goods, as well as to provide construction data and monitor the construction progress.
 
 ## Providing data
-At the momento only _part registration_ has been developed. In particular for crystal matrices.
+At the moment only _part registration_ has been developed. In particular for crystal matrices.
 
-Upon arrival, operators open the box and attach a barcode to each matrix. The barcode position defines the orientation of the matrix. Part registration consists in generating an XML file and copying it to the ``db-loader`` machine at CERN. The generation of the XML file is done via the [registerMatrixBatch.py](../tree/main/registerMatrixBatch.py) script. Running the script without parameters provide some help.
+Upon arrival, operators open the box and attach a barcode to each matrix. The barcode position defines the orientation of the matrix. Part registration consists in generating an XML file and copying it to the ``db-loader`` machine at CERN. The generation of the XML file is done via the [registerMatrixBatch.py](../tree/main/registerMatrixBatch.py) script. Running the script without parameters provide some help. By default the XML file name is ``registerMatrixBatch.xml``. If the XML file exists, the script does not proceed to avoid overwriting existing XML files.
+
+There are three use cases.
+
+1. The operator is going to register a single matrix.
+   In this case the operator must provide the matrix barcode, the batch to which it belongs, its type (as a number between 1 and 3) and the producer (currently a number between 1 and 12)
