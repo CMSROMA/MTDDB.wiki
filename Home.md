@@ -4,7 +4,12 @@ The MTD construction DB is under the responsibility of giovanni.organtini@roma1.
 The DB operations allows users to [browse](#browsing-data) or [provide](#providing-data) data, depending on their role. 
 
 ## Browsing data
-The DB content can be browsed using the DCA web interface (a general purpose tool for the CMS detector DB). At least for the moment, data can only be accessed from within the CERN network. If you are outside the CERN network you need to setup a tunnel as described, e.g., here: https://security.web.cern.ch/recommendations/en/ssh_browsing.shtml
+The DB content can be browsed using the DCA web interface (a general purpose tool for the CMS detector DB). At least for the moment, data can only be accessed from within the CERN network. If you are outside the CERN network you need to setup a proxy as described, e.g., here: https://security.web.cern.ch/recommendations/en/ssh_browsing.shtml
+
+Once you are able to access CERN's internal pages, you can point your browser to https://cmsdcadev.cern.ch/, choosing the MTD tab. Clicking on Construction you should see something like that:
+
+[[https://github.com/CMSROMA/MTDDB/images/DCAmain.png|alt=DCAMain]]
+
 
 Lorem ipsum dolor sit amet, consectetur adipiscing elit. Fusce id consectetur nunc. Nullam tristique sollicitudin metus ac sollicitudin. Quisque posuere orci a iaculis rhoncus. Nulla posuere eros eu sagittis dapibus. Proin a condimentum quam. Nulla nulla erat, mollis rutrum gravida eu, tincidunt ac elit. Aliquam tellus nulla, faucibus in felis non, vehicula commodo purus. Aenean sit amet mi sit amet mi condimentum tempus vitae quis massa. Integer convallis nisi tincidunt, bibendum augue nec, tempor tellus. Phasellus volutpat in nisl sed maximus.
 
