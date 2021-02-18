@@ -90,8 +90,57 @@ Registering matrix PRE0000000377 of type LYSOMatrix #2 made by producer 12 (seri
 In this case the operator will find the test.xml file on the working directory. The script shows the structure of the CSV file before generating the XML file.
 
 3. **The operator wants to register a number of matrices from the same producer and of the same type, with successive barcodes.**
-   In this case the operator must provide the matrix barcode, the batch to which it belongs, its type (as a number between 1 and 3) and the producer (currently a number between 1 and 12). For example 
+   In this case the operator must provide the first barcode in a sequence, the batch to which the matrices belong, their type (as a number between 1 and 3) and the producer (currently a number between 1 and 12). In this case all the matrices must be of the same type and be produced by the same manufacturer.
 ```
-python3 registerMatrixBatch.py --barcode 23 --batch TestBatch --producer 2 --type 3
-Registering matrix PRE0000000023 of type 3 made by producer 2
+python3 registerMatrixBatch.py --barcode 6700 --n 10 --batch 'Batch with blanks' --output test-seq.xml --type 1 --producer 11
+Registering matrix PRE0000006700 of type 1 made by producer 11
+Registering matrix PRE0000006701 of type 1 made by producer 11
+Registering matrix PRE0000006702 of type 1 made by producer 11
+Registering matrix PRE0000006703 of type 1 made by producer 11
+Registering matrix PRE0000006704 of type 1 made by producer 11
+Registering matrix PRE0000006705 of type 1 made by producer 11
+Registering matrix PRE0000006706 of type 1 made by producer 11
+Registering matrix PRE0000006707 of type 1 made by producer 11
+Registering matrix PRE0000006708 of type 1 made by producer 11
+Registering matrix PRE0000006709 of type 1 made by producer 11
 ```
+Parameter ``n`` tells the system how many matrices to generate. If the batch identifier contains blank, the id must be written in quotes.
+
+The XML file looks like that:
+```
+<?xml version='1.0' encoding='UTF-8' standalone='yes'?>
+<ROOT encoding="xmlns:xsi=http://www.w3.org/2001/XMLSchema-instance">
+  <PARTS>
+    <PART mode="auto">
+      <KIND_OF_PART>Batch/Ingot</KIND_OF_PART>
+      <BARCODE>Batch with blanks</BARCODE>
+      <RECORD_INSERTION_USER>organtin</RECORD_INSERTION_USER>
+      <LOCATION>Roma</LOCATION>
+      <PREDEFINED_ATTRIBUTES/>
+      <CHILDREN>
+        <PART mode="auto">
+          <KIND_OF_PART>LYSOMatrix #1</KIND_OF_PART>
+          <BARCODE>PRE0000006700</BARCODE>
+          <SERIAL_NUMBER>None</SERIAL_NUMBER>
+          <RECORD_INSERTION_USER>organtin</RECORD_INSERTION_USER>
+          <LOCATION>Roma</LOCATION>
+          <MANUFACTURER>Producer_11</MANUFACTURER>
+          <PREDEFINED_ATTRIBUTES/>
+          <CHILDREN>
+            <PART mode="auto">
+              <KIND_OF_PART>singleBarCrystal</KIND_OF_PART>
+              <BARCODE>PRE0000006700-0</BARCODE>
+              <RECORD_INSERTION_USER>organtin</RECORD_INSERTION_USER>
+              <LOCATION>Roma</LOCATION>
+              <PREDEFINED_ATTRIBUTES/>
+            </PART>
+            ...
+          </CHILDREN>
+        </PART>
+      </CHILDREN>
+    </PART>
+    ...
+  </PARTS>
+</ROOT>
+```
+As seen, for each matrix, single crystals are automatically added to the DB, whose identifier is the barcode of the matrix to which they belong, followed by a number from 0 to 15.
