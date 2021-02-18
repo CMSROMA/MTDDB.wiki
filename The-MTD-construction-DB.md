@@ -34,21 +34,35 @@ The result is an XML file with the default name containing the definition of the
 2. **The operator registers several matrices belonging to the same batch.**
    In this case the operator must provide a CSV file containing the data of the matrices to register. Mandatory fields are "barcode", "producer" and "T (mm)" (the latter representing the nominal thickness in mm: 2.40 for type 1, 3.00 for type 2 and 3.75 for type 3). An optional "serial number" column can be added. Column names are case insensitive and blanks are ignored, as well as any other field. The separator can either be a comma (,) or a semicolon (;). Correspondingly, the decimal separator can be a point (.) or a comma (,).
 ```
-python3 registerMatrixBatch.py --file LYSOarrays_202012_p1.csv --batch TestBatch --output test.xml
-    producer t(mm)  barcode                                 comments
-0          1  3,75      332                        Array from Milano
-1          1  3,75      333                        Array from Milano
-2          1  2,40      334                        Array from Milano
-3          1  2,40      335                        Array from Milano
-4          1  3,00      353  Array from Milano - S.N. A69A 125 1-004
-5          1  3,00      354  Array from Milano - S.N. A69A 125 1-003
-6          1  3,00      355  Array from Milano - S.N. A69A 125 1-009
-7          1  3,00      356  Array from Milano - S.N. A69A 125 1-001
-8          1  3,00      357  Array from Milano - S.N. A69A 125 1-002
-9          1  3,00      358  Array from Milano - S.N. A69A 125 1-006
-10         1  3,00      359  Array from Milano - S.N. A69A 125 1-007
-11         1  3,00      360  Array from Milano - S.N. A69A 125 1-008
-12         1  3,00      371  Array from Milano - S.N. A69A 125 1-005
+python3 registerMatrixBatch.py --file test.csv --batch TestBatch --output test.xml
+    producer t(mm)  barcode                                        comments            serialnumber
+0          1  3,00      175                                 reference array                     NaN
+1          1  3,00      176                                             NaN                        
+2          1  3,75      332                               Array from Milano                     NaN
+3          1  3,75      333                               Array from Milano                     NaN
+4          1  2,40      334                               Array from Milano                     NaN
+5          1  2,40      335                               Array from Milano                     NaN
+6          1  3,00      353         Array from Milano - S.N. A69A 125 1-004                     NaN
+7          1  3,00      354         Array from Milano - S.N. A69A 125 1-003                     NaN
+8          1  3,00      355         Array from Milano - S.N. A69A 125 1-009                     NaN
+9          7  3,00      181                                             NaN                     NaN
+10         7  3,00      188                                             NaN                     NaN
+11         8  3,00      183                                             NaN                     NaN
+12         8  3,00      192                                             NaN                     NaN
+13         9  3,00      184                                             NaN                     NaN
+14         9  3,00      191                                             NaN          AAA00-874r3:17
+15        10  3,00      328                 MS step2 - july 2020 irradition                     NaN
+16        10  3,00      329                                        MS step2                     NaN
+17        11  3,00      330                MS step2 - single bars not fixed                     NaN
+18        11  3,00      331                MS step2 - single bars not fixed                     NaN
+19        11  3,00      384  MS step2 - well after the deadline - Serial: 1                     NaN
+20        11  3,00      385  MS step2 - well after the deadline - Serial: 2                     NaN
+21        12  3,00      351                                        MS step2                     NaN
+22        12  3,00      352                                        MS step2                        
+23        12  3,00      376                 MS step2 - september 2020 batch                     NaN
+24        12  3,00      377                 MS step2 - september 2020 batch    837465-82764-61538-M
+Registering matrix PRE0000000175 of type LYSOMatrix #2 made by producer 1
+Registering matrix PRE0000000176 of type LYSOMatrix #2 made by producer 1
 Registering matrix PRE0000000332 of type LYSOMatrix #1 made by producer 1
 Registering matrix PRE0000000333 of type LYSOMatrix #1 made by producer 1
 Registering matrix PRE0000000334 of type LYSOMatrix #3 made by producer 1
@@ -56,12 +70,22 @@ Registering matrix PRE0000000335 of type LYSOMatrix #3 made by producer 1
 Registering matrix PRE0000000353 of type LYSOMatrix #2 made by producer 1
 Registering matrix PRE0000000354 of type LYSOMatrix #2 made by producer 1
 Registering matrix PRE0000000355 of type LYSOMatrix #2 made by producer 1
-Registering matrix PRE0000000356 of type LYSOMatrix #2 made by producer 1
-Registering matrix PRE0000000357 of type LYSOMatrix #2 made by producer 1
-Registering matrix PRE0000000358 of type LYSOMatrix #2 made by producer 1
-Registering matrix PRE0000000359 of type LYSOMatrix #2 made by producer 1
-Registering matrix PRE0000000360 of type LYSOMatrix #2 made by producer 1
-Registering matrix PRE0000000371 of type LYSOMatrix #2 made by producer 1
+Registering matrix PRE0000000181 of type LYSOMatrix #2 made by producer 7
+Registering matrix PRE0000000188 of type LYSOMatrix #2 made by producer 7
+Registering matrix PRE0000000183 of type LYSOMatrix #2 made by producer 8
+Registering matrix PRE0000000192 of type LYSOMatrix #2 made by producer 8
+Registering matrix PRE0000000184 of type LYSOMatrix #2 made by producer 9
+Registering matrix PRE0000000191 of type LYSOMatrix #2 made by producer 9 (serial #: AAA00-874r3:17)
+Registering matrix PRE0000000328 of type LYSOMatrix #2 made by producer 10
+Registering matrix PRE0000000329 of type LYSOMatrix #2 made by producer 10
+Registering matrix PRE0000000330 of type LYSOMatrix #2 made by producer 11
+Registering matrix PRE0000000331 of type LYSOMatrix #2 made by producer 11
+Registering matrix PRE0000000384 of type LYSOMatrix #2 made by producer 11
+Registering matrix PRE0000000385 of type LYSOMatrix #2 made by producer 11
+Registering matrix PRE0000000351 of type LYSOMatrix #2 made by producer 12
+Registering matrix PRE0000000352 of type LYSOMatrix #2 made by producer 12
+Registering matrix PRE0000000376 of type LYSOMatrix #2 made by producer 12
+Registering matrix PRE0000000377 of type LYSOMatrix #2 made by producer 12 (serial #: 837465-82764-61538-M)
 ```
 In this case the operator will find the test.xml file on the working directory. The script shows the structure of the CSV file before generating the XML file.
 
