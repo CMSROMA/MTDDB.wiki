@@ -9,6 +9,13 @@ The DB content can be browsed using the DCA web interface (a general purpose too
 Once you are able to access CERN's internal pages, you can point your browser to https://cmsdcadev.cern.ch/, choosing the MTD tab. Clicking on Construction you should see something like that:
 
 [[https://github.com/CMSROMA/MTDDB/blob/main/images/DCAmain.png|alt=DCAMain]]
+The list of parts in the DB is shown clicking on "Parts" in the left menu:
+
+[[https://github.com/CMSROMA/MTDDB/blob/main/images/DCAParts.png|alt=DCAParts]]
+Details on a part can be obtained clicking on the eye-shaped icon
+
+[[https://github.com/CMSROMA/MTDDB/blob/main/images/DCAPartBrowser.png|alt=DCAPartBrowser]]
+The system is not so fats, so, please, be patient.
 
 
 Lorem ipsum dolor sit amet, consectetur adipiscing elit. Fusce id consectetur nunc. Nullam tristique sollicitudin metus ac sollicitudin. Quisque posuere orci a iaculis rhoncus. Nulla posuere eros eu sagittis dapibus. Proin a condimentum quam. Nulla nulla erat, mollis rutrum gravida eu, tincidunt ac elit. Aliquam tellus nulla, faucibus in felis non, vehicula commodo purus. Aenean sit amet mi sit amet mi condimentum tempus vitae quis massa. Integer convallis nisi tincidunt, bibendum augue nec, tempor tellus. Phasellus volutpat in nisl sed maximus.
