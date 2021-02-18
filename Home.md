@@ -18,4 +18,6 @@ Details on a part can be obtained clicking on the eye-shaped icon
 The system is not so fast, so, please, be patient. The plan is to use this interface to manage shipping and reception of goods, as well as to provide construction data and monitor the construction progress.
 
 ## Providing data
-At the momento only _part registration_ has been developed.
+At the momento only _part registration_ has been developed. In particular for crystal matrices.
+
+Upon arrival, operators open the box and attach a barcode to each matrix. The barcode position defines the orientation of the matrix. Part registration consists in generating an XML file and copying it to the ``db-loader`` machine at CERN.
