@@ -8,7 +8,7 @@ The DB content can be browsed using the DCA web interface (a general purpose too
 
 Once you are able to access CERN's internal pages, you can point your browser to https://cmsdcadev.cern.ch/, choosing the MTD tab. Clicking on Construction you should see something like that:
 
-[[https://github.com/CMSROMA/MTDDB/images/DCAmain.png|alt=DCAMain]]
+[[https://github.com/CMSROMA/MTDDB/tree/main/images/DCAmain.png|alt=DCAMain]]
 
 
 Lorem ipsum dolor sit amet, consectetur adipiscing elit. Fusce id consectetur nunc. Nullam tristique sollicitudin metus ac sollicitudin. Quisque posuere orci a iaculis rhoncus. Nulla posuere eros eu sagittis dapibus. Proin a condimentum quam. Nulla nulla erat, mollis rutrum gravida eu, tincidunt ac elit. Aliquam tellus nulla, faucibus in felis non, vehicula commodo purus. Aenean sit amet mi sit amet mi condimentum tempus vitae quis massa. Integer convallis nisi tincidunt, bibendum augue nec, tempor tellus. Phasellus volutpat in nisl sed maximus.
