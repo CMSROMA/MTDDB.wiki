@@ -20,4 +20,4 @@ The system is not so fast, so, please, be patient. The plan is to use this inter
 ## Providing data
 At the momento only _part registration_ has been developed. In particular for crystal matrices.
 
-Upon arrival, operators open the box and attach a barcode to each matrix. The barcode position defines the orientation of the matrix. Part registration consists in generating an XML file and copying it to the ``db-loader`` machine at CERN. The generation of the XML file is done via the [registerMatrixBatch.py](../tree/main/registerMatrixBatch.py)
+Upon arrival, operators open the box and attach a barcode to each matrix. The barcode position defines the orientation of the matrix. Part registration consists in generating an XML file and copying it to the ``db-loader`` machine at CERN. The generation of the XML file is done via the [registerMatrixBatch.py](../tree/main/registerMatrixBatch.py) script. Running the script without parameters provide some help.
