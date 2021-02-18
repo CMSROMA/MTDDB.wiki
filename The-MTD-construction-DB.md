@@ -29,3 +29,17 @@ There are three use cases.
 python3 registerMatrixBatch.py --barcode 23 --batch TestBatch --producer 2 --type 3
 Registering matrix PRE0000000023 of type 3 made by producer 2
 ```
+
+2. **The operator registers several matrices belonging to the same batch.**
+   In this case the operator must provide the matrix barcode, the batch to which it belongs, its type (as a number between 1 and 3) and the producer (currently a number between 1 and 12). For example 
+```
+python3 registerMatrixBatch.py --barcode 23 --batch TestBatch --producer 2 --type 3
+Registering matrix PRE0000000023 of type 3 made by producer 2
+```
+
+3. **The operator wants to register a number of matrices from the same producer and of the same type, with successive barcodes.**
+   In this case the operator must provide the matrix barcode, the batch to which it belongs, its type (as a number between 1 and 3) and the producer (currently a number between 1 and 12). For example 
+```
+python3 registerMatrixBatch.py --barcode 23 --batch TestBatch --producer 2 --type 3
+Registering matrix PRE0000000023 of type 3 made by producer 2
+```
