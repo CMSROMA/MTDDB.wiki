@@ -162,3 +162,10 @@ You can then retrieve them or just look at their content as
 ```
 ssh -p 50022 <your-cern-username>@localhost cat /home/dbspool/logs/mtd/int2r/<new-name>.xml
 ```
+
+### Conventions
+Numbering of matrices according to a mail exchanged between R. Paramatti, M. Lucchini and G. Organtini
+type #1: 3.75 mm
+type #2: 3.00 mm
+type #3: 2.40 mm
+Consistent with market survey. Type #1 is the innermost type (eta=0).
