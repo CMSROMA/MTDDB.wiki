@@ -32,7 +32,7 @@ Registering matrix PRE0000000023 of type 3 made by producer 2
 The result is an XML file with the default name containing the definition of the matrix. Note that the barcode must be an integer that is used to construct the full barcode that, for the time being, is PRE0000000000 with the last characters substituted by the actual barcode given in input.
 
 2. **The operator registers several matrices belonging to the same batch.**
-   In this case the operator must provide a CSV file containing the data of the matrices to register. Mandatory fields are "barcode", "producer" and "T (mm)" (the latter representing the nominal thickness in mm: 2.40 for type 1, 3.00 for type 2 and 3.75 for type 3). An optional "serial number" column can be added. Column names are case insensitive and blanks are ignored, as well as any other field. The separator can either be a comma (,) or a semicolon (;). Correspondingly, the decimal separator can be a point (.) or a comma (,).
+   In this case the operator must provide a CSV file containing the data of the matrices to register. Mandatory fields are "barcode", "producer" and "T (mm)" (the latter representing the nominal thickness in mm: 3.75 for type 1, 3.00 for type 2 and 2.40 for type 3). An optional "serial number" column can be added. Column names are case insensitive and blanks are ignored, as well as any other field. The separator can either be a comma (,) or a semicolon (;). Correspondingly, the decimal separator can be a point (.) or a comma (,).
 ```
 python3 registerMatrixBatch.py --file test.csv --batch TestBatch --output test.xml
     producer t(mm)  barcode                                        comments            serialnumber
