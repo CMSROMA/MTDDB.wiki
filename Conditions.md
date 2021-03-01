@@ -15,3 +15,11 @@ We create an index for the PK and one for the FK. Finally we grant reading acces
 
 ## gen_create_condition_sql.pl
 ``gen_create_condition_sql.pl`` takes care of generating the SQL commands needed to create a condition table. The SQL statements are printed on screen. The user can then redirect the output to a file and execute it as an SQL procedure. The script uses a template in ``btl_conditions_template.sql``.
+
+## Adding conditions to parts
+In order for a part to be associated to a condition the following steps must be followed.
+
+1. A row must be inserted in ``CMS_MTD_CORE_COND.KINDS_OF_CONDITIONS`` with, at least, the following columns:
+   - ``NAME``: the condition given name. Such a name must be agreed with people providing the data and must reflect its nature.
+   - ``EXTENSION_TABLE_NAME``: the name of the table aimed at storing actual data (the one defined above).
+   - ``COMMENT_DESCRIPTION``: an optional long description of the condition
