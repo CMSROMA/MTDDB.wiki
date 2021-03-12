@@ -152,7 +152,7 @@ ssh -L 50022:dbloader-mtd.cern.ch:22 <your-cern-username>@lxplus.cern.ch
 ```
 Then, he/she must copy the XML into the ``db-loader`` machine:
 ```
-scp -P 50022 -oNoHostAuthenticationForLocalhost=yes registerMatrixBatch.xml organtin@localhost:/home/dbspool/spool/mtd/int2r/<new-name>.xml
+scp -P 50022 -oNoHostAuthenticationForLocalhost=yes registerMatrixBatch.xml <your-cern-username>@localhost:/home/dbspool/spool/mtd/int2r/<new-name>.xml
 ```
 The file is then automatically loaded into the DB. Logs of the operations can be found on ``db-loader``:
 ```
