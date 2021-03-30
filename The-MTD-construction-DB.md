@@ -146,11 +146,14 @@ The XML file looks like that:
 As seen, for each matrix, single crystals are automatically added to the DB, whose identifier is the barcode of the matrix to which they belong, followed by a number from 0 to 15.
 
 ### Loading data into the DB
-For the time being this operation is manual and restricted to authorised users. It will be part of the registration procedure as soon as possible. The person in charge must have the XML file on his/her computer and must open an ssh tunnel:
+Data are automatically uploaded at CERN adding the option `--write` to the command. In order for the option to work, the user must be authorised (please contact giovanni.organtini@roma1.infn.it for that). By default, we assume that the local username coincides with the username of the user at CERN. If not, you need to add the option `--user` followed by your username at CERN.
+ 
+Before using the `--write` option, the user must open an ssh tunnel:
 ```
 ssh -L 50022:dbloader-mtd.cern.ch:22 <your-cern-username>@lxplus.cern.ch
 ```
-Then, he/she must copy the XML into the ``db-loader`` machine:
+
+As an alternative, still using the tunnel, The resulting XML file can be manually copied onto the ``db-loader`` machine:
 ```
 scp -P 50022 -oNoHostAuthenticationForLocalhost=yes registerMatrixBatch.xml <your-cern-username>@localhost:/home/dbspool/spool/mtd/int2r/<new-name>.xml
 ```
