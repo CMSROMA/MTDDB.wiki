@@ -26,7 +26,7 @@ In order for a part to be associated to a condition the following steps must be 
 
 2. When performing an activity that generates conditions, do the following.
    - Insert a row in ``CMS_MTD_CORE_COND.COND_RUNS`` specifying 
-     - ``RUN_NAME``
+     - ``RUN_NAME`` or the pair ``RUN_TYPE``/``RUN_NUMBER``
      - ``COMMENT_DESCRIPTION``
      - ``LOCATION``
 
