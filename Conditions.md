@@ -44,3 +44,24 @@ In order for a part to be associated to a condition the following steps must be 
 6. Insert a new row in the extension table defined in the ``KINDS_OF_CONDITIONS`` table corresponding to the above ``KIND_OF_CONDITION_ID`` in which you insert actual data. In this table
    - ``RECORD_ID`` is a primary key and is set automatically
    - ``CONDITION_DATA_SET_ID`` corresponds to the column with the same name of table ``CMS_MTD_CORE_COND.COND_DATA_SETS``
+
+## Getting the conditions
+Condition can be accessed using the account ``CMS_MTD_PRTYP_TMING_RDR``. Few useful queries follows.
+
+Get data for a given barcode:
+```
+SELECT P.PART_ID, K.DISPLAY_NAME FROM CMS_MTD_CORE_CONSTRUCT.PARTS P JOIN 
+                                      CMS_MTD_CORE_CONSTRUCT.KINDS_OF_PARTS K 
+                                   ON K.KIND_OF_PART_ID = P.KIND_OF_PART_ID 
+                                WHERE BARCODE LIKE '%175';
+```
+
+Get conditions collected for a part:
+```
+SELECT C2P.DISPLAY_NAME, KC.NAME, KC.EXTENSION_TABLE_NAME
+       FROM CMS_MTD_CORE_COND.COND_TO_PART_RLTNSHPS C2P
+       JOIN CMS_MTD_CORE_CONSTRUCT.PARTS P ON P.KIND_OF_PART_ID	= C2P.KIND_OF_PART_ID
+       JOIN CMS_MTD_CORE_CONSTRUCT.KINDS_OF_PARTS K ON K.KIND_OF_PART_ID = P.KIND_OF_PART_ID
+       JOIN CMS_MTD_CORE_COND.KINDS_OF_CONDITIONS KC ON	KC.KIND_OF_CONDITION_ID	= C2P.KIND_OF_CONDITION_ID
+      WHERE P.BARCODE LIKE '%175';
+```
