@@ -24,19 +24,23 @@ In order for a part to be associated to a condition the following steps must be 
    - ``EXTENSION_TABLE_NAME``: the name of the table aimed at storing actual data (the one defined above).
    - ``COMMENT_DESCRIPTION``: an optional long description of the condition
 
-2. When performing an activity that generates conditions, do the following.
+2. Associate the newly created condition to the parts for which it makes sense. Add a row in ``COND_TO_PART_RLTNSHPS`` with the following fields:
+   - ``KIND_OF_PART_ID``: the id of the kind of part for which the condition is intended
+   - ``KIND_OF_CONDITION_ID``: the id of the newly created condition to associate with the latter
+
+3. When performing an activity that generates conditions, do the following.
    - Insert a row in ``CMS_MTD_CORE_COND.COND_RUNS`` specifying 
      - ``RUN_NAME`` or the pair ``RUN_TYPE``/``RUN_NUMBER``
      - ``COMMENT_DESCRIPTION``
      - ``LOCATION``
 
-3. As soon as the activity finishes, update ``CMS_MTD_CORE_COND.COND_RUNS`` to reflect the end of a run.
+4. As soon as the activity finishes, update ``CMS_MTD_CORE_COND.COND_RUNS`` to reflect the end of a run.
 
-4. Insert a new row in ``CMS_MTD_CORE_COND.COND_DATA_SETS`` that specify:
+5. Insert a new row in ``CMS_MTD_CORE_COND.COND_DATA_SETS`` that specify:
    - ``PART_ID``: the id of the part subject to the activity
    - ``COND_RUN_ID``: the id of the run during which data were collected (the id - ``COND_RUN_ID`` - of the row inserted at point 2 above in table `` COND_RUNS``
    - ``KIND_OF_CONDITION_ID``: the id of the generated condition data (the primary key of the ``KINDS_OF_CONDITIONS`` table referring to the actual condition data)
 
-5. Insert a new row in the extension table defined in the ``KINDS_OF_CONDITIONS`` table corresponding to the above ``KIND_OF_CONDITION_ID`` in which you insert actual data. In this table
+6. Insert a new row in the extension table defined in the ``KINDS_OF_CONDITIONS`` table corresponding to the above ``KIND_OF_CONDITION_ID`` in which you insert actual data. In this table
    - ``RECORD_ID`` is a primary key and is set automatically
    - ``CONDITION_DATA_SET_ID`` corresponds to the column with the same name of table ``CMS_MTD_CORE_COND.COND_DATA_SETS``
