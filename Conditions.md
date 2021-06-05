@@ -19,12 +19,12 @@ We create an index for the PK and one for the FK. Finally we grant reading acces
 ## Adding conditions to parts
 In order for a part to be associated to a condition the following steps must be followed.
 
-1. A row must be inserted in ``CMS_MTD_TMING_COND.KINDS_OF_CONDITIONS`` with, at least, the following columns:
+1. A row must be inserted in ``CMS_MTD_CORE_COND.KINDS_OF_CONDITIONS`` with, at least, the following columns:
    - ``NAME``: the condition given name. Such a name must be agreed with people providing the data and must reflect its nature.
    - ``EXTENSION_TABLE_NAME``: the name of the table aimed at storing actual data (the one defined above).
    - ``COMMENT_DESCRIPTION``: an optional long description of the condition
 
-2. Associate the newly created condition to the parts for which it makes sense. Add a row in ``COND_TO_PART_RLTNSHPS`` with the following fields:
+2. Associate the newly created condition to the parts for which it makes sense. Add a row in ``CMS_MTD_CORE_COND.COND_TO_PART_RLTNSHPS`` with the following fields:
    - ``KIND_OF_PART_ID``: the id of the kind of part for which the condition is intended
    - ``KIND_OF_CONDITION_ID``: the id of the newly created condition to associate with the latter
 
