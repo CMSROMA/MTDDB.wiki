@@ -65,3 +65,8 @@ SELECT C2P.DISPLAY_NAME, KC.NAME, KC.EXTENSION_TABLE_NAME
        JOIN CMS_MTD_CORE_COND.KINDS_OF_CONDITIONS KC ON	KC.KIND_OF_CONDITION_ID	= C2P.KIND_OF_CONDITION_ID
       WHERE P.BARCODE LIKE '%175';
 ```
+
+## Storing conditions
+By default, storing the conditions is a task for the `db-loader`. During the preparation phase a custom db-loader has been developed running on `oms-mtd`: a virtual machine created on OpentStack.
+
+The temporary db-loader wakes up each night and checks every second if there is a new file in `/home/dev/dbloader/xml`. If so, it calls an event handler to process it, interpret its content and generate the SQL queries needed to insert data into the DB. Queries are automatically executed and operations are logged in `/home/dev/dblaoder/logs`. One processed, files are moved from `/home/dev/dbloader/xml` to `/home/dev/dbloader/history`.
