@@ -146,46 +146,47 @@ The XML file looks like that:
 As seen, for each matrix, single crystals are automatically added to the DB, whose identifier is the barcode of the matrix to which they belong, followed by a number from 0 to 15.
 
 ### Loading data into the DB
-Data are automatically uploaded at CERN adding the option `--write` to the command. In order for the option to work, the user must be authorised (please contact giovanni.organtini@roma1.infn.it for that). By default, we assume that the local username coincides with the username of the user at CERN. If not, you need to add the option `--user` followed by your username at CERN.
+Data are automatically uploaded at CERN adding the option `--write` to the command. In order for the option to work, the user must be authorised (please contact giovanni.organtini@roma1.infn.it for that must declare you as belonging to the CERN e-group cms-mtd-db in https://e-groups.cern.ch/e-groups/). By default, we assume that the local username coincides with the username of the user at CERN. If not, you need to add the option `--user` followed by your username at CERN.
  
 Before using the `--write` option, the user must open an ssh tunnel:
-<!--
 ```
 ssh -L 50022:dbloader-mtd.cern.ch:22 <your-cern-username>@lxplus.cern.ch
 ```
--->
+<!-- backup machine
 ```
 ssh -L 50022:oms-mtd.cern.ch:22 <your-cern-username>@lxplus.cern.ch
 ```
 **NB** The `oms-mtd` machine is intended for browsing data in the DB. It is temporarily used as a db-loader as a backup solution.
+-->
 
 As an alternative, still using the tunnel, The resulting XML file can be manually copied onto the ``db-loader`` machine:
-<!--
 ```
 scp -P 50022 -oNoHostAuthenticationForLocalhost=yes registerMatrixBatch.xml <your-cern-username>@localhost:/home/dbspool/spool/mtd/int2r/<new-name>.xml
 ```
--->
+<!--
 ```
 scp -P 50022 -oNoHostAuthenticationForLocalhost=yes registerMatrixBatch.xml <your-cern-username>@localhost:/home/dev/dbloader/xml/<new-name>.xml
 ```
+-->
 The file is then automatically loaded into the DB. Logs of the operations can be found on ``db-loader``:
-<!--
+
 ```
 ssh -p 50022 <your-cern-username>@localhost ls /home/dbspool/logs/mtd/int2r
 ```
--->
+<!--
 ```
 ssh -p 50022 <your-cern-username>@localhost ls /home/dev/dbloader/logs
 ```
+-->
 You can then retrieve them or just look at their content as
-<!--
 ```
 ssh -p 50022 <your-cern-username>@localhost cat /home/dbspool/logs/mtd/int2r/<new-name>.xml
 ```
--->
+<!--
 ```
 ssh -p 50022 <your-cern-username>@localhost cat /home/dev/dbloader/logs/mtd/<filename>
 ```
+-->
 
 Before being able to `scp` files to the db-loader, you must be authorised. To this purpose ask the administrators to create a local user with the same credentials of your `lxplus` account at CERN.
 
