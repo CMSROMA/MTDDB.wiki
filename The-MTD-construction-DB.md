@@ -17,8 +17,6 @@ Details on a part can be obtained clicking on the eye-shaped icon
 The system is not so fast, so, please, be patient. The plan is to use this interface to manage shipping and reception of goods, as well as to provide construction data and monitor the construction progress.
 
 ## Providing data
-At the moment only _part registration_ has been developed. In particular for crystal matrices.
-
 Upon arrival, operators open the box and attach a barcode to each matrix. The barcode position defines the orientation of the matrix. Part registration consists in generating an XML file and copying it to the ``db-loader`` machine at CERN. The generation of the XML file is done via the [registerMatrixBatch.py](../tree/main/registerMatrixBatch.py) script. Running the script without parameters provide some help. By default the XML file name is ``registerMatrixBatch.xml``. If the XML file exists, the script does not proceed to avoid overwriting existing XML files.
 
 There are three use cases.
@@ -32,16 +30,16 @@ Registering matrix PRE0000000023 of type 3 made by producer 2
 The result is an XML file with the default name containing the definition of the matrix. Note that the barcode must be an integer that is used to construct the full barcode that, for the time being, is PRE0000000000 with the last characters substituted by the actual barcode given in input.
 
 2. **The operator registers several matrices belonging to the same batch.**
-   In this case the operator must provide a CSV file containing the data of the matrices to register. Mandatory fields are "barcode", "producer" and "T (mm)" (the latter representing the nominal thickness in mm: 3.75 for type 1, 3.00 for type 2 and 2.40 for type 3). An optional "serial number" column can be added. Column names are case insensitive and blanks are ignored, as well as any other field. The separator can either be a comma (,) or a semicolon (;). Correspondingly, the decimal separator can be a point (.) or a comma (,).
+   In this case the operator must provide a CSV file containing the data of the matrices to register. Mandatory fields are "barcode", "producer" and "T (mm)" (the latter representing the nominal thickness in mm: 3.75 for type 1, 3.00 for type 2 and 2.40 for type 3). An optional "serial number" column can be added, as well as a "pdata" column. pdata represent data provided by the producer and are free form. Column names are case insensitive and blanks are ignored, as well as any other field. The separator can either be a comma (,) or a semicolon (;). Correspondingly, the decimal separator can be a point (.) or a comma (,).
 ```
 python3 registerMatrixBatch.py --file test.csv --batch TestBatch --output test.xml
-    producer t(mm)  barcode                                        comments            serialnumber
-0          1  3,00      175                                 reference array                     NaN
+    producer t(mm)  barcode                                        comments            serialnumber   pdata
+0          1  3,00      175                                 reference array                     NaN   ingot1 middle
 1          1  3,00      176                                             NaN                        
 2          1  3,75      332                               Array from Milano                     NaN
 3          1  3,75      333                               Array from Milano                     NaN
 4          1  2,40      334                               Array from Milano                     NaN
-5          1  2,40      335                               Array from Milano                     NaN
+5          1  2,40      335                               Array from Milano                     NaN   SIC2012-3.30-26 bottom
 6          1  3,00      353         Array from Milano - S.N. A69A 125 1-004                     NaN
 7          1  3,00      354         Array from Milano - S.N. A69A 125 1-003                     NaN
 8          1  3,00      355         Array from Milano - S.N. A69A 125 1-009                     NaN
@@ -124,6 +122,7 @@ The XML file looks like that:
           <SERIAL_NUMBER>None</SERIAL_NUMBER>
           <RECORD_INSERTION_USER>organtin</RECORD_INSERTION_USER>
           <LOCATION>Roma</LOCATION>
+          <BATCH_NUMBER>TestBatch</BATCH_NUMBER>
           <MANUFACTURER>Producer_11</MANUFACTURER>
           <PREDEFINED_ATTRIBUTES/>
           <CHILDREN>
@@ -145,6 +144,8 @@ The XML file looks like that:
 ```
 As seen, for each matrix, single crystals are automatically added to the DB, whose identifier is the barcode of the matrix to which they belong, followed by a number from 0 to 15.
 
+The script produces two XML files: `xxx.xml` and `cond-xxx.xml`. The latter contains data collected during registration, such as pdata and/or operator comments.
+
 ### Loading data into the DB
 Data are automatically uploaded at CERN adding the option `--write` to the command. In order for the option to work, the user must be authorised (please contact giovanni.organtini@roma1.infn.it for that must declare you as belonging to the CERN e-group cms-mtd-db in https://e-groups.cern.ch/e-groups/). By default, we assume that the local username coincides with the username of the user at CERN. If not, you need to add the option `--user` followed by your username at CERN.
  
@@ -159,16 +160,17 @@ ssh -L 50022:oms-mtd.cern.ch:22 <your-cern-username>@lxplus.cern.ch
 **NB** The `oms-mtd` machine is intended for browsing data in the DB. It is temporarily used as a db-loader as a backup solution.
 -->
 
-As an alternative, still using the tunnel, The resulting XML file can be manually copied onto the ``db-loader`` machine:
+As an alternative, still using the tunnel, The resulting XML files can be manually copied onto the ``db-loader`` machine, in the right order: 
 ```
 scp -P 50022 -oNoHostAuthenticationForLocalhost=yes registerMatrixBatch.xml <your-cern-username>@localhost:/home/dbspool/spool/mtd/int2r/<new-name>.xml
+scp -P 50022 -oNoHostAuthenticationForLocalhost=yes cond-registerMatrixBatch.xml <your-cern-username>@localhost:/home/dbspool/spool/mtd/int2r/<new-name>.xml
 ```
 <!--
 ```
 scp -P 50022 -oNoHostAuthenticationForLocalhost=yes registerMatrixBatch.xml <your-cern-username>@localhost:/home/dev/dbloader/xml/<new-name>.xml
 ```
 -->
-The file is then automatically loaded into the DB. Logs of the operations can be found on ``db-loader``:
+The content of the files is then automatically loaded into the DB. Logs of the operations can be found on ``db-loader``:
 
 ```
 ssh -p 50022 <your-cern-username>@localhost ls /home/dbspool/logs/mtd/int2r
