@@ -1,0 +1,21 @@
+## **mtdcdb**
+
+`from mtdConstructionDBTools import mtdcdb`
+
+### *general services*
+
+* [`mtdhelp(shrtOpts = '', longOpts = '', helpOpts = '', err = 0, hlp = '')`](mtdhelpExample)<br>
+Used in scripts to provide help about their usage. It assumes that you use `getopt` to define short and long options to the script. It prints a generic help message passed as `hlp`. Passing short and long options, together with a list of strings, each of which contains a short help message for the corresponding option, prints a well formatted help message. It returns `err`.
+
+* [`writeToDB(port = 50022, filename = 'registerMatrixBatch.xml', dryrun = False, user = None)`](writeToDBexample)<br>
+Actually upload file `filename` to `dbloader-mtd.cern.ch` using `ssh` on port `port`, unless `dryrun` is `True`. The user is set to the username of the person running it, unless provided vis `user`.
+
+* [`root()`](rootExample)<br>
+Creates the root element in the XML structure.
+
+* [`mtdxml(root)`](mtdxmlExample)<br>
+Returns `root` (an XML structure) as a string.
+
+* [`part(barcode, kind_of_part, batch = None, attributes = None, manufacturer = None, user = None, location = 'testLab', serial = None)`](partExample)<br>
+Returns the XML to define a part whose barcode is `barcode` of type `kind_of_part`. When registering a part one can specify its `batch`,
+`manufacturer` name, `serial` number, and `attributes`, if any. The part is assumed to be in `location`. The person who registered the part is assumed to be who ran the code, unless `user` is provided. All parameters are in the form of a string, but `attributes` that must be passed as a list of dictionaries. Each dictionary in the list must have two keys: `NAME` and `VALUE`.
