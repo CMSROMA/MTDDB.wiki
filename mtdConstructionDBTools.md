@@ -21,3 +21,6 @@ Returns `root` (an XML structure) as a string.
 * [`part(barcode, kind_of_part, batch = None, attributes = None, manufacturer = None, user = None, location = 'testLab', serial = None)`](partExample)<br>
 Returns the XML to define a part whose barcode is `barcode` of type `kind_of_part`. When registering a part one can specify its `batch`,
 `manufacturer` name, `serial` number, and `attributes`, if any. The part is assumed to be in `location`. The person who registered the part is assumed to be who ran the code, unless `user` is provided. All parameters are in the form of a string, but `attributes` that must be passed as a list of dictionaries. Each dictionary in the list must have two keys: `NAME` and `VALUE`.
+
+* [`mtdcreateMatrix(parts, barcode, Xtaltype, manufacturer, batchIngot, laboratory, serial = 'None', user = None, multiplicity = 16)`](mtdCreateMatrixExample)<br>
+Returns the XML structure for a LYSO array (aka a matrix). Its children are automatically created whose barcode is `barcode-XX` where `XX` is a number between 0 and 15. To create the corresponding XML structure for a single crystal use `multiplicity = 1`.
