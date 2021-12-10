@@ -2,6 +2,8 @@
 
 `from mtdConstructionDBTools import mtdcdb`
 
+`mtdcdb` is intended to help in building the XML structures needed to upload data to the MTD construction database
+
 ### *general services*
 
 * [`mtdhelp(shrtOpts = '', longOpts = '', helpOpts = '', err = 0, hlp = '')`](mtdhelpExample)<br>
