@@ -24,3 +24,6 @@ Returns the XML to define a part whose barcode is `barcode` of type `kind_of_par
 
 * [`mtdcreateMatrix(parts, barcode, Xtaltype, manufacturer, batchIngot, laboratory, serial = 'None', user = None, multiplicity = 16)`](mtdCreateMatrixExample)<br>
 Returns the XML structure for a LYSO array (aka a matrix). Its children are automatically created whose barcode is `barcode-XX` where `XX` is a number between 0 and 15. To create the corresponding XML structure for a single crystal use `multiplicity = 1`.
+
+* [`newCondition(cmntroot, condition_name, condition_dataset, run = None, location = None, comment = None, runBegin = None, runEnd = None)`](exampleNewCondition)<br>
+Returns the XML structure for conditions. Conditions are the results of a measurement. A condition, which may be composed of many fields, is associated to a run. `cmntroot` can be `None` or any other XML structure: the resulting condition will be a child of it. You must provide a condition dataset in the form of a dictionary whose keys are the barcodes of the measured parts, and whose values are lists of dictionaries. The latter have two entries each: a NAME and a VALUE. NAME is associated to the corresponding column name in the db table, while VALUE will be used to insert a row in this table. `run` details must be provided in the form of a run name. `comments` refer to the run.
