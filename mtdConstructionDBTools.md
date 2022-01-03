@@ -18,6 +18,13 @@ Creates the root element in the XML structure.
 * [`mtdxml(root)`](mtdxmlExample)<br>
 Returns `root` (an XML structure) as a string.
 
+### *xml elements management*
+* [`attribute(parent, name, value)`]()
+Append an attribute with name `name` and value `value` to the `parent` XML.
+
+* [`addDataSet(parent, dataset)`](exampleNewCondition)
+Add a dataset to the `parent` XML. A dataset is a dictionary with barcodes as keys and a list of dictionaries as value. The dictionaries in the list contains two elements each: `name` and `value`. `name` should correspond to the column name in the corresponding table in the DB, while `value` is its content. The example shows how to build the `dataset`. This function is used internally in `newCondition()` to attach the dataset to each part. 
+
 ### *creating objects in DB*
 
 * [`newrun(condition, run, comment = None, user = None, begin = None, location = None, runtype = None, runnumber = None, end = None)`](exampleNewCondition)<br>
