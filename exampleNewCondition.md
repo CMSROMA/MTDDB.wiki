@@ -9,7 +9,13 @@ dataset = {'01234567890': [{'NAME': 'name1', 'VALUE': 'value1'},
                            {'NAME': 'name2', 'VALUE': 'valueb'},
                            {'NAME': 'name3', 'VALUE': 'valuec'}]
 }
-cond = mtdcdb.newCondition(xml, 'CONDITION_NAME', dataset, run = 'A_RUN_WITH_A_NAME')
+
+run_dict = { 'name': 'run_tag_IRR_0',
+             'type': 'run_type',
+             'location': 'my_lab'
+}
+
+cond = mtdcdb.newCondition(xml, 'CONDITION_NAME', dataset, run = run_dict)
 xml.append(cond)
 
 xmlstring = mtdcdb.mtdxml(xml)
