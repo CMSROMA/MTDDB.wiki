@@ -6,6 +6,12 @@
 
 ### *general services*
 
+* [`initiateSession(user = None, port = 50022)`]()<br>
+Initiate a multiplexed ssh session, such that the password is requested only once for the user, when a transfer to `dbloader-mtd` is requested. Need to configure ssh adding a line `ControlPath ~/.ssh/control-%h-%p-%r` to `.ssh/config`.
+
+* [`terminateSession(user = None, port = 50022)`]()<br>
+Terminate the session started with `initiateSession()`. 
+
 * [`mtdhelp(shrtOpts = '', longOpts = '', helpOpts = '', err = 0, hlp = '')`](mtdhelpExample)<br>
 Used in scripts to provide help about their usage. It assumes that you use `getopt` to define short and long options to the script. It prints a generic help message passed as `hlp`. Passing short and long options, together with a list of strings, each of which contains a short help message for the corresponding option, prints a well formatted help message. It returns `err`.
 
