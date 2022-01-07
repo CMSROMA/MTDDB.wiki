@@ -18,6 +18,9 @@ Used in scripts to provide help about their usage. It assumes that you use `geto
 * [`writeToDB(port = 50022, filename = 'registerMatrixBatch.xml', dryrun = False, user = None)`](writeToDBexample)<br>
 Actually upload file `filename` to `dbloader-mtd.cern.ch` using `ssh` on port `port`, unless `dryrun` is `True`. The user is set to the username of the person running it, unless provided vis `user`.
 
+* [`transfer(xml, filename = None, dryrun = False, user = None)`]()<br>
+Transfer the XML structure to the `dblaoder`. A session must be previously initiated with `initiateSession()`. Internally calls `writeToDB()`.
+
 * [`root()`](rootExample)<br>
 Creates the root element in the XML structure.
 
