@@ -47,7 +47,9 @@ xtalk = [{'NAME': 'CTR',         'VALUE': ctr},
 ```
 You create such a list for each barcode, then you collect all the lists into a list as
 
-`xdataset[barcode] = xdata`
+```
+xdataset[barcode] = xdata
+```
 Once you have collected the data for all the barcodes, you just create the corresponding conditions:
 
 ```
