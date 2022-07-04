@@ -9,3 +9,10 @@ Documentation for the MTD Construction DB.
 
 [mtdConstructionDBTools](mtdConstructionDBTools)<BR>
 [OMS development](OMS)<BR>
+
+*For maintainers*
+
+* To restart the `dbloader` daemon<BR>
+  `sudo systemctl status cmsdbldr_mtd_int2r.service`
+
+
