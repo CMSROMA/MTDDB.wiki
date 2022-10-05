@@ -2,6 +2,10 @@
 
 In the following, `[this]` represents some text that you should know how to identify. See the corresponding links to get further help. If `[this]` contains blanks, it must be written in single quotes: e.g., `'Test Batch'`.
 
+N.B.: for safety reasons, we did not include the mandatory `-w` among the switch. `-w` causes the data to be automatically loaded into the production DB. Omitting `-w` creates a local XML file, but does not send it to the dbloader.
+
+For general help, see [below](#general-help).
+
 1. Preliminary operations<br>
    * Know your location ([`[location]`](IdentifyTheLocation))
    * Identify the producer ([`[producer]`](IdentifyTheProducer))
@@ -28,3 +32,15 @@ In the following, `[this]` represents some text that you should know how to iden
    * Sort the parts per batch
    * For each batch apply one of the above recipes
   
+
+## General Help
+`registerMTDPart.py` has several switch. Using it without options just prints a help message, as well as if you use the `-h` switch.
+
+By default, `registerMTDPart.py` does not register parts into the DB, unless the `-w` switch is used. You can add `-D` to make it verbose. Other useful switches are:
+
+`-s`: add a serial number to the part (can only be used if registering a single part)<BR>
+`-o`: by default the output XML file name is `registerMTDPart.xml`. You can override it using `-o [xml filename]`, if you want to keep it for future references<BR>
+`-u`: force the username of the operator to be the one provided after the switch (e.g. `-u organtin`). The username is taken from your operating system, by default<BR>
+`-d`: provides additional data to the part (e.g. `-d batch3020-no-doping`)<BR>
+`-c`: provides some comment from the operator (e.g. `-c 'a few scratches on the surface'`)<BR>
+`-i`: use the test database instead of the production one (use this switch to perform your tests)<BR>
