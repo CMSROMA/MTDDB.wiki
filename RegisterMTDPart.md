@@ -1,6 +1,6 @@
 **If you receive a new package from a manufacturer, you must record in the DB the parts inside the package.**
 
-In the following, `[this]` represents some text that you should know how to identify. See the corresponding links to get further help. If `[this]` contains blank it must be written in single quotes: `'Test Batch'`.
+In the following, `[this]` represents some text that you should know how to identify. See the corresponding links to get further help. If `[this]` contains blanks, it must be written in single quotes: e.g., `'Test Batch'`.
 
 1. Preliminary operations<br>
    * Know your location ([`[location]`](IdentifyTheLocation))
