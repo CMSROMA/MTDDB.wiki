@@ -1,4 +1,4 @@
-If you receive a new package from a manufacturer, you must record in the DB the parts inside the package.
+**If you receive a new package from a manufacturer, you must record in the DB the parts inside the package.**
 
 In the following, `[this]` represents some text that you should know how to identify. See the corresponding links to get further help.
 
