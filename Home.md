@@ -5,6 +5,11 @@ Documentation for the MTD Construction DB.
 [Using the MTD DB](The-MTD-construction-DB)<BR>
 [Creating conditions](Conditions)
 
+*For shifters*
+
+[Registering new parts](RegisterMTDPart)<BR>
+[Performing measurements](WorkingWithParts)<BR>
+
 *For developers*
 
 [mtdConstructionDBTools](mtdConstructionDBTools)<BR>
