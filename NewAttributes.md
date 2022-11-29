@@ -66,3 +66,34 @@ ATTRIBUTE_ID
 INSERT INTO CMS_MTD_CORE_ATTRIBUTE.POSITION_SCHEMAS (ATTRIBUTE_ID, NAME, IS_RECORD_DELETED) VALUES (1000, 'Skipped', 'F');
 INSERT INTO CMS_MTD_CORE_ATTRIBUTE.POSITION_SCHEMAS (ATTRIBUTE_ID, NAME, IS_RECORD_DELETED) VALUES (1020, 'Rejected', 'F');
 </pre>
+
+## Setting a new attribute
+In order to attach an attribute to (multiple) part(s), use the following XML: in the example we assign the status `Good` to part PRE0000000782, after the measurement of its size (the name of the attribute is `Dimensions Test Status`).
+
+<pre>
+&lt;?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+&lt;ROOT xmlns:xsi='http://www.w3.org/2001/XMLSchema-instance'>
+&lt;PARTS>
+  &lt;PART>
+    &lt;RECORD_INSERTION_USER>organtin&lt;/RECORD_INSERTION_USER>
+    &lt;BARCODE>PRE0000000782&lt;/BARCODE>
+    &lt;PREDEFINED_ATTRIBUTES>
+      &lt;ATTRIBUTE>
+	&lt;NAME>Dimensions Test Status&lt;/NAME>
+	&lt;VALUE>Good&lt;/VALUE>
+      &lt;/ATTRIBUTE>
+    &lt;/PREDEFINED_ATTRIBUTES>
+  &lt;/PART>
+  &lt;PART>
+    &lt;RECORD_INSERTION_USER>organtin&lt;/RECORD_INSERTION_USER>
+    &lt;BARCODE>PRE0000000828&lt;/BARCODE>
+     &lt;PREDEFINED_ATTRIBUTES>
+      &lt;ATTRIBUTE>
+	&lt;NAME>Dimensions Test Status&lt;/NAME>
+	&lt;VALUE>Bad&lt;/VALUE>
+      &lt;/ATTRIBUTE>
+    &lt;/PREDEFINED_ATTRIBUTES>
+  &lt;/PART>
+&lt;/PARTS>
+&lt;/ROOT>
+&lt;/pre>
