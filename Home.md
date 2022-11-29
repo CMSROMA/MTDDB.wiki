@@ -20,4 +20,5 @@ Documentation for the MTD Construction DB.
 * To restart the `dbloader` daemon<BR>
   `sudo systemctl status cmsdbldr_mtd_int2r.service`
 
-
+* Definition of new attributes<BR>
+  To define a new attribute to attach to a give kind of part, follows these [instructions](NewAttributes)
