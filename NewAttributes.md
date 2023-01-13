@@ -46,19 +46,20 @@ INSERT INTO CMS_MTD_CORE_CONSTRUCT.PART_TO_ATTR_RLTNSHPS (ATTR_CATALOG_ID, KIND_
 INSERT INTO CMS_MTD_CORE_CONSTRUCT.PART_TO_ATTR_RLTNSHPS (ATTR_CATALOG_ID, KIND_OF_PART_ID, IS_RECORD_DELETED, DISPLAY_NAME, COMMENT_DESCRIPTION) VALUES (1000, 3060, 'F', 'Global Status', 'The global status represent the overall status of the part');
 </pre>
 
-1. Create the connection between the attribute (key = 1000) and the table containing its values (`POSITION_SCHEMAS`). In this case we have two possible values for the status: 'Rejected' and 'Skipped'
+1. Create the connection between the attribute (key = 1000) and the table containing its values (`POSITION_SCHEMAS`). In this case we have two possible values for the status: 'Rejected' and 'Skipped'. So, we need to create two hooks.
 <pre>
+INSERT INTO CMS_MTD_CORE_ATTRIBUTE.ATTR_BASES (ATTR_CATALOG_ID, IS_RECORD_DELETED, EXTENSION_TABLE_NAME) VALUES (1000, 'F', 'POSITION_SCHEMAS');
 INSERT INTO CMS_MTD_CORE_ATTRIBUTE.ATTR_BASES (ATTR_CATALOG_ID, IS_RECORD_DELETED, EXTENSION_TABLE_NAME) VALUES (1000, 'F', 'POSITION_SCHEMAS');
 </pre>
 
 1. Get the attribute identifier:
 <pre>
-SELECT ATTRIBUTE_ID FROM CMS_MTD_CORE_ATTRIBUTE.ATTR_BASES WHERE ATTR_CATALOG_ID = 1000;
+select ATTRIBUTE_ID, EXTENSION_TABLE_NAME from CMS_MTD_CORE_ATTRIBUTE.ATTR_BASES WHERE ATTR_CATALOG_ID = 1000;
 
-ATTRIBUTE_ID
-------------
-	1000
-	1020
+ATTRIBUTE_ID EXTENSION_TABLE_NAME
+------------ ------------------------------
+	1000 POSITION_SCHEMAS
+	1020 POSITION_SCHEMAS
 </pre>
 
 1. List the possible values of the attributes, and associate them to the latter:
