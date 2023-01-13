@@ -31,6 +31,13 @@ For general help, see [below](#general-help).
 1. The parcel contains parts from different batches.
    * Sort the parts per batch
    * For each batch apply one of the above recipes
+
+A more complex use case consists in registering parts with a custom prefix and attributes. An example of this is the following
+
+<pre>
+python3 registerMTDPart.py -b 'TestBatch' -x 2000000 -p 3 -t 'singleCrystal #1' -l VirtualLab -D -P FK -n 5 -a '[{"NAME": "Ingot Region", "VALUE": "Top"}]' -o 'aComplexExample.xml'
+</pre>
+This create a `aComplexExample.xml` file with the XML needed to register 5 parts, made by producer 3, in location `VirtualLab`. Parts are of type `singleCrystal #1` and belong to batch `TestBatch`. Their barcode is something like FK0000200000X where X is either 0, 1, 2, 3 or 4. FK is the prefix (`-P`) and the base barcode number is 2000000 (`-x`). X is automatically assigned. `-D` switch on the debug mode. To each part we assign a single attribute whose name is 'Ingot Region' and whose value is 'Top'. 
   
 
 ## General Help
