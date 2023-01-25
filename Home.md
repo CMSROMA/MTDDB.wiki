@@ -5,7 +5,7 @@ Documentation for the MTD Construction DB.
 [Using the MTD DB](The-MTD-construction-DB)<BR>
 [Creating conditions](Conditions)
 
-*For shifters*
+*For operators and shifters*
 
 [Registering new parts](RegisterMTDPart)<BR>
 [Performing measurements](WorkingWithParts)<BR>
